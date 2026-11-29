@@ -5,7 +5,7 @@ from sqlalchemy import select
 init_db()
 
 produto = Product(
-    sku="TEC002",
+    sku="TEC001",
     name="Mouse Gamer",
     price=15000,
     cost=8000,

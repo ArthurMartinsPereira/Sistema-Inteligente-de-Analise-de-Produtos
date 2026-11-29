@@ -1,6 +1,7 @@
 from database.models import Category
 from database.connection import Session
 from sqlalchemy import select, delete
+from sqlalchemy.orm import selectinload
 
 class CategoryRepository:
     def cadastrar(self, categoria: Category) -> None:
@@ -24,3 +25,24 @@ class CategoryRepository:
             result = session.execute(stmt)
             session.commit()
             return result.rowcount > 0
+
+    def busca_avancada(self, name: str) -> Category | None:
+        with Session() as session:
+            stmt = (
+                select(Category)
+                .options(selectinload(Category.products))
+                .where(Category.category_name == name)
+            )
+            categoria = session.scalars(stmt).first()
+
+            return categoria
+
+    def listar_avancado(self) -> list[Category]:
+        with Session() as session:
+            stmt = (select(Category)
+                    .options(selectinload(Category.products))
+                    )
+            categorias = session.scalars(stmt).all()
+
+            return categorias
+

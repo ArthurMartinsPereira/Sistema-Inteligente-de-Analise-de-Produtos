@@ -6,15 +6,21 @@ repository = PR()
 cat_repository = CR()
 
 # === Cadastrar Produto===
-# produto = Product(
-#     sku="TEC005",
-#     name="Notebook Acer",
-#     price=310000,
-#     cost=150000,
-#     stock=13,
-# )
+# categoria = cat_repository.buscar("Limpeza")
 #
-# repository.cadastrar(produto)
+# if categoria:
+#     produto = Product(
+#         sku="TEC006",
+#         name="Sabão",
+#         price=1900,
+#         cost=800,
+#         stock=32,
+#         category=categoria
+#     )
+#
+#     repository.cadastrar(produto)
+# else:
+#     print("Categoria não encontrada!")
 
 # === Listar produtos ===
 # produtos = repository.listar()
@@ -25,9 +31,9 @@ cat_repository = CR()
 # repository.atualizar(sku='TEC004', novo_estoque=28)
 
 # === Buscar Produtos ===
-# produto = repository.buscar(sku='TEC004')
+# produto = repository.buscar(sku='TEC006')
 # if produto:
-#     print(produto.name, produto.price)
+#     print(produto.name, produto.price, produto.category)
 # else:
 #     print("Produto não encontrado!")
 
@@ -37,24 +43,45 @@ cat_repository = CR()
 
 
 # === Cadastrar Categoria ===
-categoria = Category(
-    # o category_id já é aoutoincrementado
-    category_name="Limpeza",
-    category_description="Todos os produtos de Limpeza"
-)
+# categoria = Category(
+#     # o category_id já é aoutoincrementado
+#     category_name="Alimentação",
+#     category_description="Todos os produtos alimenticios"
+# )
+#
+# cat_repository.cadastrar(categoria)
 
-cat_repository.cadastrar(categoria)
 
 # === Listar Categorias ===
-categorias = cat_repository.listar()
-for c in categorias:
-    print(c.category_name, c.category_description)
+# categorias = cat_repository.listar()
+# for c in categorias:
+#     print(c.category_name, c.category_description)
+
 
 # === Buscar por Categoria ===
-categoria = cat_repository.buscar("Limpeza")
-if categoria:
-    print(categoria.category_name, categoria.category_description)
-else: print("Categoria não encontrada!")
+# categoria = cat_repository.buscar("Limpeza")
+# if categoria:
+#     print(categoria.category_name, categoria.category_description)
+# else: print("Categoria não encontrada!")
+
+
+# Busca Categoria e Produtos Relacionados:
+# categoria = cat_repository.busca_avancada("Tecnologia")
+# if categoria:
+#     print(f"Categoria: {categoria.category_name}")
+#     for prod in categoria.products:
+#         print(f" - Produto: {prod.name}")
+# else:
+#     print("Categoria não encontrada!")
+
+
+#Listar Categorias e seus Produtos:
+categorias = cat_repository.listar_avancado()
+for c in categorias:
+    print(f"-----{c.category_name}-----")
+    for p in c.products:
+        print(p.name)
+
 
 # === Remover Categoria ===
 # cat_repository.remover('Limpeza')
