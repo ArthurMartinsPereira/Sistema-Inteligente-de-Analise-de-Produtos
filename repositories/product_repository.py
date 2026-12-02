@@ -1,6 +1,7 @@
 from database.connection import Session
-from database.models import Product
+from database.models import Product, Category
 from sqlalchemy import select, delete
+from sqlalchemy.orm import selectinload, join
 
 class ProductRepository:
     def cadastrar(self, produto):
@@ -38,5 +39,17 @@ class ProductRepository:
             session.commit()
 
             return result.rowcount > 0
+
+    def listar_por_categoria(self, category_name: str):
+
+        with Session() as session:
+            stmt = (select(Product).join(Product.category)
+                    .where(Category.category_name == category_name)
+                    .options(selectinload(Product.category))
+                    )
+
+            produtos = session.scalars(stmt).all()
+
+            return produtos
 
 

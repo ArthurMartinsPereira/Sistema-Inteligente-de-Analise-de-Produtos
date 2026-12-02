@@ -45,8 +45,8 @@ cat_repository = CR()
 # === Cadastrar Categoria ===
 # categoria = Category(
 #     # o category_id já é aoutoincrementado
-#     category_name="Alimentação",
-#     category_description="Todos os produtos alimenticios"
+#     category_name="Escolar",
+#     category_description="Todos os produtos escolares"
 # )
 #
 # cat_repository.cadastrar(categoria)
@@ -76,11 +76,23 @@ cat_repository = CR()
 
 
 #Listar Categorias e seus Produtos:
-categorias = cat_repository.listar_avancado()
-for c in categorias:
-    print(f"-----{c.category_name}-----")
-    for p in c.products:
-        print(p.name)
+# categorias = cat_repository.listar_avancado()
+# for c in categorias:
+#     print(f"-----{c.category_name}-----")
+#     if c.products:
+#         for p in c.products:
+#             print(f" - {p.name}")
+#     else:
+#         print("Nenhum produto encontrado!")
+
+# Listar Produtos por Categoria:
+produtos = repository.listar_por_categoria("Tecnologia")
+if produtos:
+    print(f"-----{produtos[0].category.category_name}-----")
+    for produto in produtos:
+        print(f" - {produto.name}")
+else:
+    print("Nenhum produto encontrado!")
 
 
 # === Remover Categoria ===
