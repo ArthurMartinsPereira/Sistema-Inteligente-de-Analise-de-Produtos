@@ -9,7 +9,7 @@ class ProductRepository:
             session.add(produto)
             session.commit()
 
-    def listar(self):
+    def listar(self) -> list[Product]:
         with Session() as session:
             stmt = select(Product) # stmt abbreviation for "statement"
             return session.scalars(stmt).all()
@@ -51,5 +51,11 @@ class ProductRepository:
             produtos = session.scalars(stmt).all()
 
             return produtos
+
+    def listar_estoque_baixo(self, limite: int = 10):
+        with Session() as session:
+            stmt = select(Product).where(Product.stock <= limite)
+            return session.scalars(stmt).all()
+
 
 

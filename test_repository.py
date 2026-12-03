@@ -37,6 +37,22 @@ cat_repository = CR()
 # else:
 #     print("Produto não encontrado!")
 
+# Listar Produtos com Margem de Lucro:
+# produtos = repository.listar()
+# for produto in produtos:
+#     if produto.price <= 0:
+#         print(f"Produto: {produto.name} - Preço Inválido.")
+#         continue
+#
+#     margem = (produto.price - produto.cost) / produto.price * 100
+#     print(f"Produto: {produto.name} - Margem: {margem:.2f}%")
+
+# Listar Produtos com Estoque Baixo:
+produtos = repository.listar_estoque_baixo(15)
+print("=== Produtos Com Estoque Baixo: ===")
+for produto in produtos:
+    print(f"Produto: {produto.name} - Estoque: {produto.stock}")
+
 
 # === Remover Produto ===
 # repository.remover(sku='TEC005')
@@ -86,14 +102,13 @@ cat_repository = CR()
 #         print("Nenhum produto encontrado!")
 
 # Listar Produtos por Categoria:
-produtos = repository.listar_por_categoria("Tecnologia")
-if produtos:
-    print(f"-----{produtos[0].category.category_name}-----")
-    for produto in produtos:
-        print(f" - {produto.name}")
-else:
-    print("Nenhum produto encontrado!")
-
+# produtos = repository.listar_por_categoria("Tecnologia")
+# if produtos:
+#     print(f"-----{produtos[0].category.category_name}-----")
+#     for produto in produtos:
+#         print(f" - {produto.name}")
+# else:
+#     print("Nenhum produto encontrado!")
 
 # === Remover Categoria ===
 # cat_repository.remover('Limpeza')
