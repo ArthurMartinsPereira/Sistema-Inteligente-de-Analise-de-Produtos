@@ -1,6 +1,6 @@
 from database.connection import Session
 from database.models import Product, Category
-from sqlalchemy import select, delete
+from sqlalchemy import select, delete, func
 from sqlalchemy.orm import selectinload, join
 
 class ProductRepository:
@@ -52,10 +52,15 @@ class ProductRepository:
 
             return produtos
 
-    def listar_estoque_baixo(self, limite: int = 10):
+    def listar_estoque_baixo(self, limite: int = 10) -> list[Product]:
         with Session() as session:
             stmt = select(Product).where(Product.stock <= limite)
             return session.scalars(stmt).all()
+
+    def calcular_valor_estoque(self) -> int:
+        with Session() as session:
+            stmt = (select(func.sum(Product.price * Product.stock)))
+            return session.execute(stmt).scalar() or 0
 
 
 

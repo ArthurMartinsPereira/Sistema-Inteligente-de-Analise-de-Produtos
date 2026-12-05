@@ -48,11 +48,19 @@ cat_repository = CR()
 #     print(f"Produto: {produto.name} - Margem: {margem:.2f}%")
 
 # Listar Produtos com Estoque Baixo:
-produtos = repository.listar_estoque_baixo(15)
-print("=== Produtos Com Estoque Baixo: ===")
-for produto in produtos:
-    print(f"Produto: {produto.name} - Estoque: {produto.stock}")
+# produtos = repository.listar_estoque_baixo(15)
+# print("=== Produtos Com Estoque Baixo: ===")
+# if produtos:
+#     for produto in produtos:
+#         print(f"Produto: {produto.name} - Estoque: {produto.stock}")
+# else:
+#     print("Nenhum produto com estoque baixo encontrado.")
 
+
+# Calcular Valor Total do estoque
+total = repository.calcular_valor_estoque()
+print("=== Valor Total do Estoque ===")
+print(f"Total = R${total / 100:,.2f}")
 
 # === Remover Produto ===
 # repository.remover(sku='TEC005')
