@@ -62,5 +62,17 @@ class ProductRepository:
             stmt = (select(func.sum(Product.price * Product.stock)))
             return session.execute(stmt).scalar() or 0
 
+    def calcular_valor_estoque_por_categoria(self):
+        with Session() as session:
+            stmt = (
+                select(Category.category_name, func.sum(
+                Product.price * Product.stock),
+                ).join(Product.category)
+                .group_by(Category.category_name)
+                    )
+            resultados = session.execute(stmt).all()
+            return {categoria: (total or 0) for categoria, total in resultados}
+
+
 
 

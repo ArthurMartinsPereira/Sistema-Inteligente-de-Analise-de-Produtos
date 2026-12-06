@@ -37,7 +37,7 @@ cat_repository = CR()
 # else:
 #     print("Produto não encontrado!")
 
-# Listar Produtos com Margem de Lucro:
+# === Listar Produtos com Margem de Lucro ===
 # produtos = repository.listar()
 # for produto in produtos:
 #     if produto.price <= 0:
@@ -47,7 +47,7 @@ cat_repository = CR()
 #     margem = (produto.price - produto.cost) / produto.price * 100
 #     print(f"Produto: {produto.name} - Margem: {margem:.2f}%")
 
-# Listar Produtos com Estoque Baixo:
+# === Listar Produtos com Estoque Baixo ===
 # produtos = repository.listar_estoque_baixo(15)
 # print("=== Produtos Com Estoque Baixo: ===")
 # if produtos:
@@ -57,10 +57,18 @@ cat_repository = CR()
 #     print("Nenhum produto com estoque baixo encontrado.")
 
 
-# Calcular Valor Total do estoque
-total = repository.calcular_valor_estoque()
-print("=== Valor Total do Estoque ===")
-print(f"Total = R${total / 100:,.2f}")
+# === Calcular Valor Total do estoque ===
+# total = repository.calcular_valor_estoque()
+# print("=== Valor Total do Estoque ===")
+# print(f"Total = R${total / 100:,.2f}")
+
+
+# === Calcular Valor Estoque por Categoria ===
+categorias = repository.calcular_valor_estoque_por_categoria()
+print("=== Valor do Estoque por Categoria ===")
+for categoria, total in categorias.items():
+    print(f"Categoria: {categoria} - Total: R${total / 100}")
+
 
 # === Remover Produto ===
 # repository.remover(sku='TEC005')
@@ -90,7 +98,7 @@ print(f"Total = R${total / 100:,.2f}")
 
 
 # Busca Categoria e Produtos Relacionados:
-# categoria = cat_repository.busca_avancada("Tecnologia")
+# categoria = cat_repository.busca_avancada("Escolar")
 # if categoria:
 #     print(f"Categoria: {categoria.category_name}")
 #     for prod in categoria.products:
