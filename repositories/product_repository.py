@@ -62,7 +62,7 @@ class ProductRepository:
             stmt = (select(func.sum(Product.price * Product.stock)))
             return session.execute(stmt).scalar() or 0
 
-    def calcular_valor_estoque_por_categoria(self):
+    def calcular_valor_estoque_por_categoria(self) -> dict[str, int]:
         with Session() as session:
             stmt = (
                 select(Category.category_name, func.sum(
@@ -72,6 +72,14 @@ class ProductRepository:
                     )
             resultados = session.execute(stmt).all()
             return {categoria: (total or 0) for categoria, total in resultados}
+
+    def buscar_produto_mais_barato(self):
+        with Session() as session:
+            stmt = (select(func.min(Product.price)))
+            return session.execute(stmt).scalar() or 0
+
+    def buscar_produto_mais_caro(self):
+        pass
 
 
 

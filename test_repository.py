@@ -64,10 +64,16 @@ cat_repository = CR()
 
 
 # === Calcular Valor Estoque por Categoria ===
-categorias = repository.calcular_valor_estoque_por_categoria()
-print("=== Valor do Estoque por Categoria ===")
-for categoria, total in categorias.items():
-    print(f"Categoria: {categoria} - Total: R${total / 100}")
+# categorias = repository.calcular_valor_estoque_por_categoria()
+# print("=== Valor do Estoque por Categoria ===")
+# for categoria, total in categorias.items():
+#     print(f"Categoria: {categoria} - Total: R${total / 100:,.2f}")
+
+# === Buscar por Produto Mais Barato ===
+produto = repository.buscar_produto_mais_barato()
+print("=== Buscar Produto Mais Barato ===")
+print(f"Preço: {produto:,.2f}")
+
 
 
 # === Remover Produto ===
