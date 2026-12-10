@@ -70,14 +70,20 @@ cat_repository = CR()
 #     print(f"Categoria: {categoria} - Total: R${total / 100:,.2f}")
 
 # === Buscar por Produto Mais Barato ===
-produto = repository.buscar_produto_mais_barato()
-print("=== Buscar Produto Mais Barato ===")
-print(f"Produto: {produto.name} - Preço: {produto.price:,.2f}")
+# produto = repository.buscar_produto_mais_barato()
+# print("=== Buscar Produto Mais Barato ===")
+# if produto:
+#     print(f"Produto: {produto.name} - Preço: {produto.price / 100:,.2f}")
+# else:
+#     print("Nenhum produto cadastrado!")
 
 # === Buscar por Produto Mais Caro ===
-produto = repository.buscar_produto_mais_caro()
-print("=== Buscar Produto Mais Caro ===")
-print(f"Produto: {produto.name} - Preço: {produto.price:,.2f}")
+# produto = repository.buscar_produto_mais_caro()
+# print("=== Buscar Produto Mais Caro ===")
+# if produto:
+#     print(f"Produto: {produto.name} - Preço: {produto.price / 100:,.2f}")
+# else:
+#     print("Nenhum produto cadastrado!")
 
 
 # === Remover Produto ===

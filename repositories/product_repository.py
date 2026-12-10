@@ -73,14 +73,14 @@ class ProductRepository:
             resultados = session.execute(stmt).all()
             return {categoria: (total or 0) for categoria, total in resultados}
 
-    def buscar_produto_mais_barato(self):
+    def buscar_produto_mais_barato(self) -> Product | None:
         with Session() as session:
             stmt = select(Product).order_by(Product.price.asc()).limit(1)
-            return session.execute(stmt).scalar() or 0
+            return session.scalars(stmt).first()
 
-    def buscar_produto_mais_caro(self):
+    def buscar_produto_mais_caro(self) -> Product | None:
         with Session() as session:
             stmt = select(Product).order_by(Product.price.desc()).limit(1)
-            return session.execute(stmt).scalar() or 0
+            return session.scalars(stmt).first()
 
 

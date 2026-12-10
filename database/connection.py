@@ -12,5 +12,5 @@ Session = sessionmaker(bind=engine, expire_on_commit=False)
 
 
 def init_db():
-    from database.models import Product, Category
+    from database.models import Product, Category, Sale
     Base.metadata.create_all(engine)
