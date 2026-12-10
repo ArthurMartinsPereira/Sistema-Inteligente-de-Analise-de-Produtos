@@ -75,12 +75,12 @@ class ProductRepository:
 
     def buscar_produto_mais_barato(self):
         with Session() as session:
-            stmt = (select(func.min(Product.price)))
+            stmt = select(Product).order_by(Product.price.asc()).limit(1)
             return session.execute(stmt).scalar() or 0
 
     def buscar_produto_mais_caro(self):
-        pass
-
-
+        with Session() as session:
+            stmt = select(Product).order_by(Product.price.desc()).limit(1)
+            return session.execute(stmt).scalar() or 0
 
 

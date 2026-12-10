@@ -72,8 +72,12 @@ cat_repository = CR()
 # === Buscar por Produto Mais Barato ===
 produto = repository.buscar_produto_mais_barato()
 print("=== Buscar Produto Mais Barato ===")
-print(f"Preço: {produto:,.2f}")
+print(f"Produto: {produto.name} - Preço: {produto.price:,.2f}")
 
+# === Buscar por Produto Mais Caro ===
+produto = repository.buscar_produto_mais_caro()
+print("=== Buscar Produto Mais Caro ===")
+print(f"Produto: {produto.name} - Preço: {produto.price:,.2f}")
 
 
 # === Remover Produto ===
