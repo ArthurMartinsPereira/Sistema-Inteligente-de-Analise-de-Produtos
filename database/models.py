@@ -53,8 +53,8 @@ class Product(Base):
         back_populates='products',
     )
 
-    sale: Mapped[list["Sale"]] = relationship(
-        back_populates="products",
+    sales: Mapped[list["Sale"]] = relationship(
+        back_populates="product",
     )
 
 # Tabela de Categorias:
@@ -117,7 +117,7 @@ class Sale(Base):
 
     sale_date: Mapped[datetime] = mapped_column(
         DateTime,
-        default=datetime.now(),
+        default=datetime.now,
     )
 
     product: Mapped["Product"] = relationship(

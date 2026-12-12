@@ -1,6 +1,6 @@
 from repositories.product_repository import ProductRepository as PR
 from repositories.category_repository import CategoryRepository as CR
-from database.models import Product, Category
+from database.models import Product, Category, Sale
 
 repository = PR()
 cat_repository = CR()
