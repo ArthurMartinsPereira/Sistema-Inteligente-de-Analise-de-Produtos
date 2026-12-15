@@ -1,9 +1,12 @@
+import datetime
 from repositories.product_repository import ProductRepository as PR
 from repositories.category_repository import CategoryRepository as CR
+from repositories.sale_repository import SaleRepository as SR
 from database.models import Product, Category, Sale
 
 repository = PR()
 cat_repository = CR()
+sale_repository = SR()
 
 # === Cadastrar Produto===
 # categoria = cat_repository.buscar("Limpeza")
@@ -90,6 +93,8 @@ cat_repository = CR()
 # repository.remover(sku='TEC005')
 
 
+
+
 # === Cadastrar Categoria ===
 # categoria = Category(
 #     # o category_id já é aoutoincrementado
@@ -144,3 +149,26 @@ cat_repository = CR()
 
 # === Remover Categoria ===
 # cat_repository.remover('Limpeza')
+
+
+
+# === Registrar Venda ===
+# produto = repository.buscar("TEC003")
+#
+# if produto:
+#     venda = Sale(
+#         # sale_id e product_id automáticos
+#         # sale_date padrão
+#         quantity = 10,
+#         unit_price = produto.price,
+#         product = produto
+#     )
+#     sale_repository.registrar_venda(venda)
+#
+# else:
+#     print("Produto não encontrado!")
+
+# === Listar Vendas ===
+vendas = sale_repository.listar_vendas()
+for venda in vendas:
+    print(venda)

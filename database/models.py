@@ -92,7 +92,7 @@ class Sale(Base):
 
     def __repr__(self) -> str:
         return (f"<Sale(sale_id={self.sale_id}, product_id='{self.product_id}',"
-                f"quantity='{self.quantity}'), unit_price='{self.unit_price}',"
+                f"quantity='{self.quantity}', unit_price='{self.unit_price}',"
                 f"sale_date='{self.sale_date}')>")
 
     sale_id: Mapped[int] = mapped_column(
