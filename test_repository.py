@@ -169,6 +169,25 @@ sale_repository = SR()
 #     print("Produto não encontrado!")
 
 # === Listar Vendas ===
-vendas = sale_repository.listar_vendas()
-for venda in vendas:
-    print(venda)
+# vendas = sale_repository.listar_vendas()
+# if vendas:
+#     for venda in vendas:
+#         print(venda)
+# else:
+#     print("Nenhuma venda registrada!")
+
+# === Buscar Vendas por Produto ==
+# vendas = sale_repository.buscar_vendas_por_produto("TEC003")
+#
+# if vendas:
+#     for venda in vendas:
+#         print(f"ID-Venda: {venda.sale_id} | Produto: {venda.product.name} | "
+#               f"Quantidade: {venda.quantity} | Preço por Unidade: {venda.unit_price} |"
+#               f"Data da Venda: {venda.sale_date}")
+# else:
+#     print("Nenhuma venda encontrada!")
+
+# === Calcular Receita Total das Vendas ===
+total= sale_repository.calcular_receita_total()
+print("=== Receita Total das Vendas ===")
+print(f"Receita Total = {total / 100}")
