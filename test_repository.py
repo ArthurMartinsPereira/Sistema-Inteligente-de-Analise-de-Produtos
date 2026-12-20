@@ -9,15 +9,15 @@ cat_repository = CR()
 sale_repository = SR()
 
 # === Cadastrar Produto===
-# categoria = cat_repository.buscar("Limpeza")
+# categoria = cat_repository.buscar("Tecnologia")
 #
 # if categoria:
 #     produto = Product(
-#         sku="TEC006",
-#         name="Sabão",
-#         price=1900,
-#         cost=800,
-#         stock=32,
+#         sku="TEC007",
+#         name="TV Tela Plana",
+#         price=449000,
+#         cost=200000,
+#         stock=20,
 #         category=categoria
 #     )
 #
@@ -93,6 +93,7 @@ sale_repository = SR()
 # repository.remover(sku='TEC005')
 
 
+# --------------------------------------------------------------------------
 
 
 # === Cadastrar Categoria ===
@@ -150,23 +151,15 @@ sale_repository = SR()
 # === Remover Categoria ===
 # cat_repository.remover('Limpeza')
 
-
+#------------------------------------------------------------------------
 
 # === Registrar Venda ===
-# produto = repository.buscar("TEC003")
-#
-# if produto:
-#     venda = Sale(
-#         # sale_id e product_id automáticos
-#         # sale_date padrão
-#         quantity = 10,
-#         unit_price = produto.price,
-#         product = produto
-#     )
-#     sale_repository.registrar_venda(venda)
-#
+# venda = sale_repository.registrar_venda("TEC007", 5)
+# if venda:
+#     print("Venda registrada com sucesso!")
 # else:
 #     print("Produto não encontrado!")
+
 
 # === Listar Vendas ===
 # vendas = sale_repository.listar_vendas()
@@ -188,6 +181,11 @@ sale_repository = SR()
 #     print("Nenhuma venda encontrada!")
 
 # === Calcular Receita Total das Vendas ===
-total= sale_repository.calcular_receita_total()
-print("=== Receita Total das Vendas ===")
-print(f"Receita Total = {total / 100}")
+# total= sale_repository.calcular_receita_total()
+# print("=== Receita Total das Vendas ===")
+# print(f"Receita Total = {total / 100}")
+
+# === Calcular Quantidade Vendida ===
+# total = sale_repository.calcular_quantidade_vendida()
+# print("=== Quantidade Total de Vendas ===")
+# print(f"Quantidade de Vendas = {total}")

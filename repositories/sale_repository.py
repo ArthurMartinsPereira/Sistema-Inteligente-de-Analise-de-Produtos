@@ -5,10 +5,35 @@ from sqlalchemy.orm import selectinload
 
 
 class SaleRepository:
-    def registrar_venda(self, sale) -> None:
+    def registrar_venda(self, sku: str, quantidade: int) -> None:
         with Session() as session:
-            session.add(sale)
-            session.commit()
+            try:
+                stmt = select(Product).where(Product.sku == sku)
+                produto = session.scalar(stmt)
+
+                if not produto:
+                    return None
+
+                if quantidade <= 0:
+                    raise ValueError("Quantidade deve ser maior que zero!")
+
+                if produto.stock < quantidade:
+                     raise ValueError("Estoque Insuficiente!")
+
+                venda = Sale(
+                    product = produto,
+                    quantity = quantidade,
+                    unit_price = produto.price
+                )
+
+                produto.stock -= quantidade
+                session.add(venda)
+                session.commit()
+                return venda
+
+            except Exception:
+                session.rollback()
+                raise
 
     def listar_vendas(self):
         with Session() as session:
