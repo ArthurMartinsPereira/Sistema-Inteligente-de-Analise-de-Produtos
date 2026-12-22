@@ -1,4 +1,15 @@
 import streamlit as st
+from repositories.product_repository import ProductRepository
+from repositories.sale_repository import SaleRepository
+from services.dashboard_services import DashboardService
+
+product_repository = ProductRepository()
+sale_repository = SaleRepository()
+
+dashboard_service = DashboardService(product_repository, sale_repository)
+
+metricas = dashboard_service.obter_metricas()
+
 
 st.set_page_config(
     page_title="Product Analytics",
@@ -37,10 +48,10 @@ st.header("Visão Geral")
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    st.metric("Produtos cadastrados", 0)
+    st.metric("Produtos cadastrados", metricas["produtos"])
 
 with col2:
-    st.metric("Vendas realizadas", 0)
+    st.metric("Vendas realizadas", metricas["vendas"])
 
 with col3:
-    st.metric("Receita total", "R$ 0,00")
+    st.metric("Receita total", f"R$ {metricas['receita'] / 100:,.2f}")
