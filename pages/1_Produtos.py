@@ -1,7 +1,11 @@
 import streamlit as st
 import pandas as pd
-
+from database.models import Product
 from repositories.product_repository import ProductRepository
+from repositories.category_repository import CategoryRepository
+
+product_repository = ProductRepository()
+category_repository = CategoryRepository()
 
 st.set_page_config(
     page_title="Produtos | Product Analytics",
@@ -12,9 +16,12 @@ st.set_page_config(
 st.title("Gerenciamento de Produtos")
 st.write("Consultar e Gerenciar Produtos Cadastrados")
 
-product_repository = ProductRepository()
-produtos = product_repository.listar()
 
+produtos = product_repository.listar()
+categories = category_repository.listar()
+cat_options = {cat.category_name: cat for cat in categories}
+
+# DataFrame
 dados = []
 for produto in produtos:
     dados.append({
@@ -28,6 +35,33 @@ for produto in produtos:
 
 df_produtos = pd.DataFrame(dados)
 
+# Cadastrar Produtos
+with st.form(key="produtos_form", clear_on_submit=True):
+    sku = st.text_input("SKU do Produto")
+    name = st.text_input("Nome do Produto")
+    price = st.number_input("Preço de Venda", min_value=0.0, step=0.01, format="%.2f")
+    cost = st.number_input("Custo do Produto", min_value=0.0, step=0.01, format="%.2f")
+    stock = st.number_input("Estoque Inicial", min_value=0, step=1)
+    select_category = st.selectbox("Categoria", options=list(cat_options.keys()))
+
+    cadastrar = st.form_submit_button("Cadastrar")
+
+if cadastrar:
+    categoria = cat_options[select_category]
+    produto = Product(
+        sku = sku,
+        produto=name,
+        price = round(price * 100),
+        cost = round(cost * 100),
+        stock = stock,
+        category = categoria,
+    )
+    product_repository.cadastrar(produto)
+
+    st.success("Produto cadastrado com sucesso!")
+    st.rerun()
+
+# Buscar Produtos / Lista de Produtos
 pesquisa = st.text_input("Pesquisar produto", placeholder="Informe o SKU ou nome do produto...")
 
 if not df_produtos.empty:
@@ -45,8 +79,9 @@ if not df_produtos.empty:
         st.warning("Nenhum produto encontrado com essa pesquisa...")
 
     else:
+        st.caption(f"Produtos encontrados: {len(resultado)}")
         st.dataframe(
-            df_produtos,
+            resultado,
             hide_index=True,
             width="stretch",
             column_config={
