@@ -26,23 +26,37 @@ for produto in produtos:
         "Categoria": produto.category.category_name,
     })
 
+df_produtos = pd.DataFrame(dados)
+
 pesquisa = st.text_input("Pesquisar produto", placeholder="Informe o SKU ou nome do produto...")
 
-if produtos:
-    df_produtos = pd.DataFrame(dados)
+if not df_produtos.empty:
+    if pesquisa:
+        filtro = df_produtos["Produto"].str.contains(
+            pesquisa, case=False, na=False, regex=False
+        ) | df_produtos["SKU"].astype(str).str.contains(
+            pesquisa, case=False, na=False, regex=False
+        )
+        resultado = df_produtos[filtro]
+    else:
+        resultado = df_produtos
 
-    st.dataframe(
-        df_produtos,
-        hide_index=True,
-        width="stretch",
-        column_config={
-            "SKU": st.column_config.TextColumn("SKU"),
-            "Produto": st.column_config.TextColumn("Produto"),
-            "Preço": st.column_config.NumberColumn("Preço", format="R$ %.2f"),
-            "Custo": st.column_config.NumberColumn("Custo", format="R$ %.2f"),
-            "Estoque": st.column_config.NumberColumn("Estoque"),
-            "Categoria": st.column_config.TextColumn("Categoria"),
-        }
-    )
+    if resultado.empty:
+        st.warning("Nenhum produto encontrado com essa pesquisa...")
+
+    else:
+        st.dataframe(
+            df_produtos,
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "SKU": st.column_config.TextColumn("SKU"),
+                "Produto": st.column_config.TextColumn("Produto"),
+                "Preço": st.column_config.NumberColumn("Preço", format="R$ %.2f"),
+                "Custo": st.column_config.NumberColumn("Custo", format="R$ %.2f"),
+                "Estoque": st.column_config.NumberColumn("Estoque"),
+                "Categoria": st.column_config.TextColumn("Categoria"),
+            }
+        )
 else:
     st.info("Nenhum Produto Cadastrado...")
