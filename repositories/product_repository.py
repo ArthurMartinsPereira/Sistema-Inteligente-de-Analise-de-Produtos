@@ -11,7 +11,7 @@ class ProductRepository:
 
     def listar(self) -> list[Product]:
         with Session() as session:
-            stmt = select(Product) # stmt abreviação de "statement"
+            stmt = select(Product).options(selectinload(Product.category)) # stmt abreviação de "statement"
             return session.scalars(stmt).all()
 
     def atualizar(self, sku, novo_estoque):
