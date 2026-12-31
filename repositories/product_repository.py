@@ -14,13 +14,24 @@ class ProductRepository:
             stmt = select(Product).options(selectinload(Product.category)) # stmt abreviação de "statement"
             return session.scalars(stmt).all()
 
-    def atualizar(self, sku, novo_estoque):
+    def atualizar(self, sku, novo_nome, novo_preco, novo_custo, novo_estoque, nova_categoria) -> Product | None:
         with Session() as session:
             stmt = select(Product).where(Product.sku == sku)
             product = session.scalar(stmt)
 
+            if novo_preco < 0 or novo_preco < 0:
+                raise ValueError("Os valores de custo e preço não podem ser negativos!")
+
+            if novo_estoque < 0:
+                raise ValueError("O estoque não pode ser negativo!")
+
             if product:
+                product.name = novo_nome
+                product.price = novo_preco
+                product.cost = novo_custo
                 product.stock = novo_estoque
+                product.category = nova_categoria
+
                 session.commit()
                 return product
             else:
