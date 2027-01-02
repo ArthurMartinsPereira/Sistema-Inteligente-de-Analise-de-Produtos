@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-from database.models import Product, Category
+from database.models import Product
 from repositories.product_repository import ProductRepository
 from repositories.category_repository import CategoryRepository
 
@@ -56,6 +56,10 @@ def cadastrar_produto():
 
 @st.dialog("Editar Produtos")
 def editar_produtos():
+    if not produtos:
+        st.warning("Nenhum produto cadastrado!")
+        return
+
     produto_selecionado = st.selectbox(
         "Selecione o produto",
         options=produtos,
@@ -64,23 +68,40 @@ def editar_produtos():
     with st.form(key="editar_produtos_form"):
         novo_nome = st.text_input("Nome do Produto", value=produto_selecionado.name)
         novo_preco = st.number_input(
-            "Preço do Produto", min_value=0.0, value=produto_selecionado.price, step=0.01, format="%.2f"
+            "Preço do Produto", min_value=0.0, value=produto_selecionado.price / 100, step=0.01, format="%.2f"
         )
         novo_custo = st.number_input(
-            "Custo do Produto", min_value=0.0, value=produto_selecionado.cost, step=0.01, format="%.2f"
+            "Custo do Produto", min_value=0.0, value=produto_selecionado.cost / 100, step=0.01, format="%.2f"
         )
         novo_estoque = st.number_input(
             "Estoque do Produto", min_value=0, value=produto_selecionado.stock ,step=1
         )
 
+        #Selecionar e Atualizar Categoria
         categoria_atual = produto_selecionado.category.category_name
         nova_categoria_nome = st.selectbox(
             "Categoria", options=list(cat_options.keys()),
-            index=list(cat_options.keys()).index("Categoria")
+            index=list(cat_options.keys()).index(categoria_atual)
         )
         nova_categoria = cat_options[nova_categoria_nome]
 
         salvar = st.form_submit_button("Salvar Alterações")
+
+        if salvar:
+            if novo_nome.strip():
+                st.warning("Informe o nome do produto!")
+                return
+
+            product_repository.atualizar(
+                sku=produto_selecionado.sku,
+                novo_nome=novo_nome,
+                novo_preco=round(novo_preco * 100),
+                novo_custo=round(novo_custo * 100),
+                novo_estoque=novo_estoque,
+                nova_categoria=nova_categoria,
+            )
+            st.success("Produto atualizado com sucesso!")
+            st.rerun()
 
 st.title("Gerenciamento de Produtos")
 st.write("Consultar e Gerenciar Produtos Cadastrados")
@@ -100,13 +121,16 @@ for produto in produtos:
 
 df_produtos = pd.DataFrame(dados)
 
-# Botão de Cadastrar Produtos
-col1, col2 = st.columns(2)
+# Botões de Cadastrar/Editar Produtos
+col1, col2, col3 = st.columns([2, 1, 1])
 with col1:
     st.subheader("Produtos Cadastrados")
 with col2:
    if st.button("+ Novo Produto", use_container_width=True):
        cadastrar_produto()
+with col3:
+    if st.button("Editar Produto", use_container_width=True):
+        editar_produtos()
 
 # Buscar Produtos / Lista de Produtos
 pesquisa = st.text_input("Pesquisar produto", placeholder="Informe o SKU ou nome do produto...")
